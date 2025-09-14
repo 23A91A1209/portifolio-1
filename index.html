@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mounika's Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8; /* A light, calming background */
+            color: #333;
+        }
+
+        header {
+            background: #001f3f; /* Deep Navy Blue */
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            color: #fff; /* White for contrast */
+            font-weight: 700;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            height: 2px;
+            background: #4a90e2; /* A bright blue for accent */
+            position: absolute;
+            width: 0;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 2s ease;
+            background: #001f3f; /* Dark hero section */
+            color: #fff;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .hero h2 span {
+            color: #4a90e2; /* Bright blue accent */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #f0f4f8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .buttons button, .buttons a {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #4a90e2; /* Bright blue for main button */
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #357bd2;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #f9f9f9;
+        }
+
+        .socials {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .socials a {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .socials a:hover {
+            transform: scale(1.2);
+            background: #fff;
+            color: #001f3f;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: #f0f4f8; /* Light gray background */
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            color: #001f3f; /* Deep navy blue text */
+        }
+
+        .section-subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .about-card.journey {
+            flex: 1 1 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .about-card.journey:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            color: #001f3f;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .about-goals {
+            flex: 1 1 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .goal-card {
+            background: #e0f4ff;
+            border-left: 5px solid #001f3f; /* Navy blue accent */
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .goal-card:hover {
+            background: #cce7ff;
+            transform: translateX(5px);
+        }
+
+        .goal-card h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            color: #001f3f;
+        }
+
+        .goal-card span {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        /* Badges */
+        .badges {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 20px;
+        }
+
+        .badge {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .badge h3 {
+            color: #001f3f;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .badge p {
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f0f4f8;
+        }
+
+        .skills h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #001f3f;
+        }
+
+        .skills p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-align: left;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            color: #001f3f;
+            margin-bottom: 15px;
+        }
+
+        .skill-card ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .skill-card ul li {
+            font-size: 1rem;
+            color: #555;
+            margin: 6px 0;
+        }
+
+        /* Certifications Section */
+        /* Certifications Section */
+.certifications {
+    padding: 80px 20px;
+    background: #f0f4f8; /* Light gray background */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.certifications .section-title span {
+    color: #001f3f; /* Deep navy blue */
+}
+
+.section-subtitle {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 50px;
+}
+
+.cert-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.cert-stat {
+    text-align: center;
+}
+
+.cert-stat h2 {
+    font-size: 2rem;
+    color: #001f3f; /* Deep navy blue */
+}
+
+.cert-stat p {
+    font-weight: 500;
+    color: #555;
+}
+
+.cert-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.cert-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Flex to push link to bottom */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cert-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: #001f3f; /* Deep navy blue */
+}
+
+.cert-card small {
+    display: block;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.cert-card p {
+    color: #444;
+    margin-bottom: 12px;
+}
+
+/* Certificate links at bottom */
+.cert-tags {
+    margin-top: auto; /* Push to bottom */
+}
+
+.cert-tags a {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #001f3f; /* Navy button style */
+    color: white;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.cert-tags a:hover {
+    background: #004080; /* lighter navy on hover */
+}
+
+.cert-tags i {
+    margin-left: 6px;
+    color: #001f3f;
+}
+
+        /* Education Section */
+        .education {
+            padding: 80px 20px;
+            background: #f0f4f8; /* Light gray background */
+            text-align: center;
+        }
+
+        .education .section-title span {
+            color: #001f3f; /* Deep navy blue */
+        }
+
+        .timeline {
+            position: relative;
+            margin: 40px auto;
+            padding: 20px 0;
+            max-width: 1000px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: #001f3f; /* Deep navy blue */
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 45%;
+            position: relative;
+            margin: 20px 0;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #001f3f; /* Deep navy blue marker */
+            border-radius: 50%;
+            border: 3px solid #f0f4f8; /* Light gray border */
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .left::after {
+            right: -38px;
+        }
+
+        .right {
+            left: 55%;
+        }
+
+        .right::after {
+            left: -38px;
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .card .status {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #001f3f; /* Deep navy blue */
+            margin-top: 5px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .highlights {
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .highlights li {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .summary {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .summary h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .summary p {
+            font-weight: bold;
+            color: #001f3f; /* Deep navy blue */
+        }
+/* project */
+/* Projects Section */
+        .projects {
+            padding: 80px 20px;
+            background: #f0f4f8; /* Light gray background */
+            text-align: center;
+        }
+
+        .projects .section-title span {
+            color: #001f3f; /* Deep navy blue text */
+        }
+
+        .section-subtitle {
+            color: #555;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .highlight-card {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .highlight-card i {
+            font-size: 2rem;
+            color: #001f3f; /* Deep navy blue */
+            margin-bottom: 10px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .project-card .tag {
+            font-size: 0.85rem;
+            color: #001f3f; /* Deep navy blue */
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .project-card .tech-title {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #2c3e50;
+        }
+
+        .tags {
+            margin: 10px 0;
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #001f3f; /* Deep navy blue */
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 3px;
+        }
+
+        .buttons {
+            margin-top: 15px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            text-decoration: none;
+            background: #001f3f; /* Deep navy blue */
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .buttons a:hover {
+            background: #003366; /* Slightly lighter navy for hover effect */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .highlight-card {
+                margin: 20px;
+            }
+        }
+/* contact */
+ /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: #f0f4f8; /* Light gray background */
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            color: #001f3f; /* Deep navy blue text */
+        }
+
+        .section-subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1 1 350px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            margin-bottom: 15px;
+            color: #001f3f; /* Deep navy blue */
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .contact-form button {
+            background: #001f3f; /* Deep navy blue */
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #003366; /* Slightly lighter navy for hover effect */
+        }
+
+        .collab-box {
+            margin-top: 40px;
+            padding: 20px;
+            background: #e0f4ff; /* Light blue accent */
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .collab-box button {
+            margin-top: 12px;
+            background: #001f3f; /* Deep navy blue */
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .collab-box button:hover {
+            background: #003366;
+        }
+
+        /* Footer */
+        footer {
+            background: #001f3f;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-content div {
+            flex: 1 1 250px;
+            padding: 15px;
+        }
+
+        .footer-content ul {
+            list-style: none;
+        }
+
+        .footer-content ul li {
+            margin: 8px 0;
+        }
+
+        .footer-content ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                flex-direction: column;
+            }
+
+            .badges {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .badge {
+                width: 100%;
+                text-align: center;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+            .card {
+                width: 100%;
+                left: 0 !important;
+                margin-left: 40px;
+            }
+            .card::after {
+                left: -30px !important;
+                right: auto !important;
+            }
+        }
+    </style>
+    <script>
+        // Typewriter effect
+        document.addEventListener("DOMContentLoaded", function () {
+            const text = "Aspiring Full Stack Developer";
+            let i = 0;
+            const speed = 100;
+            const element = document.getElementById("typed-title");
+
+            function typeWriter() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                }
+            }
+
+            typeWriter();
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Mounika</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <img src="./23A91A1209.png" alt="Mounika Chilakapati" class="profile-pic" />
+        <h1>Mounika Chilakapati</h1>
+        <h2><span id="typed-title"></span><span class="cursor">|</span></h2>
+        <p>
+            Currently pursuing B.Tech in Information Technology with a passion for creating
+            innovative web solutions and exploring cutting-edge technologies.
+        </p>
+        <div class="buttons">
+            <!-- <button class="btn-primary">Get to Know Me</button> -->
+            <a href="https://drive.google.com/file/d/1nKDXiXK4VQwEwhpCTKxSadXvyVMxrFrq/view?usp=sharing" class="btn-secondary" download>⬇️ Download Resume</a>
+        </div>
+        <div class="socials">
+            <!-- <a href="mailto:youremail@example.com">📧</a> -->
+            <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/" target="_blank"> 
+                 <i class="fab fa-linkedin fa-2x" style="color:#0A66C2;"></i>
+            </a>
+            <a href="https://github.com/23A91A1209" target="_blank">
+                  <i class="fab fa-github fa-2x" style="color:#000;"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="section-subtitle">Passionate about technology and driven by curiosity</p>
+        <div class="about-container">
+            <div class="about-card journey">
+                <h3><span>🎓</span> My Journey</h3>
+                <p>
+                    I’m currently in my journey to become a Full Stack Developer, pursuing B.Tech in Information Technology with a strong academic record (CGPA: 8.86). My passion for technology drives me to constantly learn and explore new possibilities in the digital world.
+                </p>
+                <p>
+                    With a solid foundation in multiple programming languages including C, C++, Java, and Python, I’ve been building my expertise in web technologies and database management. My enthusiasm for problem-solving and creating innovative solutions motivates me every day.
+                </p>
+                <p>
+                    I believe in the power of continuous learning and have earned several industry certifications from Oracle, RedHat, and Cisco to validate my skills and stay current with industry standards.
+                </p>
+            </div>
+            <div class="about-goals">
+                <div class="goal-card">
+                    <h4><span>🧠</span> Full Stack Mastery</h4>
+                    <p>Becoming proficient in both frontend and backend technologies</p>
+                </div>
+                <div class="goal-card">
+                    <h4><span>🎯</span> Problem Solving</h4>
+                    <p>Developing strong analytical and problem-solving skills</p>
+                </div>
+                <div class="goal-card">
+                    <h4><span>📚</span> Continuous Learning</h4>
+                    <p>Staying updated with latest technologies and best practices</p>
+                </div>
+                <div class="badges">
+                    <div class="badge">
+                        <h3>8.63</h3>
+                        <p>Current CGPA</p>
+                    </div>
+                    <div class="badge">
+                        <h3>6+</h3>
+                        <p>Certifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2>My Skills</h2>
+        <p>Technical expertise across multiple domains</p>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>💻 Programming Languages</h3>
+                <ul>
+                    <li>Java</li>
+                    <li>Python</li>
+                    <li>C++</li>
+                    <li>C</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🌐 Web Technologies</h3>
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🗄️ Database</h3>
+                <ul>
+                    <li>SQL</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🛠️ System Administration</h3>
+                <ul>
+                    <li>Linux</li>
+                    <li>RHCSA</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+  <section class="certifications" id="certifications">
+        <h2 class="section-title">Certifications & <span>Achievements</span></h2>
+        <p class="section-subtitle">Industry-recognized certifications validating my technical expertise</p>
+        <div class="cert-stats">
+            <div class="cert-stat">
+                <h2>9+</h2>
+                <p>Total Certifications</p>
+            </div>
+            <div class="cert-stat">
+                <h2>4</h2>
+                <p>Technology Areas</p>
+            </div>
+            <div class="cert-stat">
+                <h2>4</h2>
+                <p>Major Vendors</p>
+            </div>
+            <!-- <div class="cert-stat">
+                <h2>2024</h2>
+                <p>Achievement Year</p>
+            </div> -->
+        </div>
+        <div class="cert-cards">
+            <div class="cert-card">
+                <h3>Oracle Certified Foundations Associate: Java</h3>
+                <small>Oracle</small>
+                <p>Java fundamentals and Object-Oriented Programming concepts</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1igWjoGNSH8xPrCA1-xMszGxDUCE3LTts/view?usp=sharing">JAVA Certificate</a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: Python</h3>
+                <small>Cisco</small>
+                <p>Python scripting and automation techniques</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1M_Irum6sO3JwN4J5rVi4214pVh4FQuaH/view?usp=sharing">Python Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: C++ Programming</h3>
+                <small>Cisco</small>
+                <p>C++ programming and advanced problem-solving</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1uDrsH4Zr6f-Hj4CZRq_CI3wctZ1joRFy/view?usp=sharing">C++ Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: C Programming</h3>
+                <small>Cisco</small>
+                <p>Structured programming principles in C language</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1yfxxu_5t9DHSSN53LB9prQReSD1ZynXv/view?usp=sharing">C Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+           <div class="cert-card">
+                <h3>Cisco: HTML</h3>
+                <small>Cisco</small>
+                <p>Introduction to web development using HTML, covering structure, semantic tags, hyperlinks, forms, and multimedia embedding.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1rnsdr6yp3pY1K-2FP9nwW7BXFaABIk7n/view?usp=sharing" target="_blank">
+                        HTML Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+          </div>
+            <div class="cert-card">
+                <h3>Cisco: CSS</h3>
+                <small>Cisco</small>
+                <p>Hands-on training in CSS for styling web pages, including selectors, box model, layouts, responsive design, and animations.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1BbglYA3uzdjSU1rw_nJnQGqVlfV7BXtU/view?usp=sharing" target="_blank">
+                        CSS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Red Hat Certified: RHCSA</h3>
+                <small>Red Hat</small>
+                <p>Linux system administration and management</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1WUJkhsfhtBezOV4AQuKLgmB3Vf3o_VS6/view?usp=sharing">RHCSA Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Infosys: DBMS</h3>
+                <small>Infosys</small>
+                <p>Comprehensive training on Database Management Systems, including SQL queries, normalization, indexing, ER modeling, and transaction management.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1h80zVgRZEJb3JLBP6Ht03JBEHkuY1Lp4/view?usp=sharing" target="_blank">
+                        DBMS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Infosys: OS</h3>
+                <small>Infosys</small>
+                <p>Operating Systems fundamentals and Linux administration, covering process management, memory management, file systems, and shell scripting.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1m9-Zr_s0CkPQZpBSGpW--Un_VItMMR75/view?usp=sharing" target="_blank">
+                        OS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education" id="education">
+        <h2 class="section-title">Educational <span>Journey</span></h2>
+        <p class="section-subtitle">Building a strong foundation through academic excellence</p>
+        <div class="timeline">
+            <div class="card left">
+                <h3>B.Tech in Information Technology</h3>
+                <p><strong>Engineering College</strong> | 2023 – 2027</p>
+                <p class="status">Pursuing (CGPA: 8.63)</p>
+                <p>
+                    Comprehensive study of software development, algorithms, data structures, 
+                    and modern web technologies with hands-on projects.
+                </p>
+                <ul class="highlights">
+                    <li>Full Stack Development focus</li>
+                    <li>Advanced programming concepts</li>
+                    <li>Database management and design</li>
+                    <li>Software engineering principles</li>
+                </ul>
+            </div>
+            <div class="card right">
+                <h3>Intermediate (MPC)</h3>
+                <p><strong>Gamyam Junior College</strong> | 2021 – 2023</p>
+                <p class="status">Completed (95.6%)</p>
+                <p>
+                    Specialization in Mathematics, Physics, and Chemistry with strong focus on analytical skills.
+                </p>
+                <ul class="highlights">
+                    <li>Excellence in Mathematics</li>
+                    <li>Strong analytical foundation</li>
+                    <li>Scientific reasoning skills</li>
+                    <li>Achievement award winner</li>
+                </ul>
+            </div>
+            <div class="card left">
+                <h3>10th Grade (SSC)</h3>
+                <p><strong>High School</strong> | 2020 – 2021</p>
+                <p class="status">Completed (95%)</p>
+                <p>
+                    Strong foundational education with consistent top performance across all subjects.
+                </p>
+                <ul class="highlights">
+                    <li>Outstanding academic performance</li>
+                    <li>Leadership qualities</li>
+                    <li>Consistent top performer</li>
+                    <li>Well-rounded development</li>
+                </ul>
+            </div>
+        </div>
+        <div class="summary">
+            <h3>📊 Academic Excellence Summary</h3>
+            <p>B.Tech CGPA: 8.86 | Intermediate: 95.6% | SSC: 95%</p>
+        </div>
+    </section>
+
+     <section class="projects" id="projects">
+        <h2 class="section-title">Projects <span>& Portfolio</span></h2>
+        <p class="section-subtitle">
+            Building innovative solutions and expanding my development expertise
+        </p>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Skill Hance</h3>
+                <p class="tag">Web Platform</p>
+                <p>
+                    A web-based platform built with HTML, CSS, and JavaScript providing overviews of
+                    engineering branches, coding fundamentals, programming languages, core subjects, and quizzes.
+                    Guides students with career paths and study-abroad plans.
+                </p>
+                <p class="tech-title">Technologies</p>
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>YouNiqueCare – Wellness Web App</h3>
+                <p class="tag">Frontend</p>
+                <p>
+                    A responsive website using HTML and CSS that provides personalized diet and skincare
+                    recommendations based on BMI and skin tone. Includes budget-friendly product suggestions
+                    and lifestyle tips for holistic health.
+                </p>
+                <p class="tech-title">Technologies</p>
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+     <section class="contact" id="contact">
+        <h2 class="section-title">Get in <span>Touch</span></h2>
+        <p class="section-subtitle">Let's connect and explore opportunities together</p>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>📩 Let's Connect</h3>
+                <p>I’m always excited to discuss new opportunities, collaborate on projects, or chat about technology. Reach out anytime!</p>
+                <p><strong>Email:</strong> mounika@example.com</p>
+                <p><strong>Phone:</strong> +91 12345 67890</p>
+                <p><strong>Location:</strong> India</p>
+
+                <div class="socials">
+                    <a href="#">💼</a>
+                    <a href="#">🐙</a>
+                    <a href="#">📧</a>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <h3>Send a Message</h3>
+                <input type="text" placeholder="Your Full Name" required />
+                <input type="email" placeholder="Your Email Address" required />
+                <input type="text" placeholder="Subject" />
+                <textarea placeholder="Tell me about your project or say hello!" rows="5"></textarea>
+                <button type="submit">📨 Send Message</button>
+            </form>
+        </div>
+
+        <div class="collab-box">
+            <p>🤝 Ready to Collaborate?<br> Whether you have a project in mind, want to discuss opportunities, or just want to connect, I’d love to hear from you!</p>
+            <button>Start a Conversation</button>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Mounika</h3>
+                <p>Aspiring Full Stack Developer passionate about creating innovative solutions and continuous learning in technology.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Connect With Me</h4>
+                <p>Open to opportunities and collaborations</p>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/"><i class="fab fa-linkedin fa-2x" style="color:#0A66C2;"></i></i></a>
+                    <a href="https://github.com/23A91A1209">
+                        <i class="fab fa-github fa-2x" style="color:#000;"></i>
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2025 Mounika | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

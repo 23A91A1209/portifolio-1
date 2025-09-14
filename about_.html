@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #001f3f; /* Deep Navy Blue */
+      color: #333;
+    }
+
+    header {
+      background: #001f3f; /* Deep Navy Blue */
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+        color: white; /* make your name visible */
+        font-weight: 700;
+    }
+    
+    nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: white; /* makes nav links stand out */
+    font-weight: 500;
+    position: relative;
+    }
+
+    nav a::after {
+        content: '';
+        height: 2px;
+        background: white;
+        position: absolute;
+        width: 0;
+        left: 0;
+        bottom: -5px;
+        transition: 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+            /* About Section */
+.about {
+  padding: 80px 20px;
+  background: #f0f4f8; /* Light gray background */
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-title span {
+  color: #001f3f; /* Deep navy blue text */
+}
+
+.section-subtitle {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 50px;
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* My Journey card */
+.about-card.journey {
+  flex: 1 1 400px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.about-card.journey:hover {
+  transform: translateY(-5px);
+}
+
+.about-card h3 {
+  font-size: 1.4rem;
+  color: #001f3f;
+  margin-bottom: 15px;
+}
+
+.about-card p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Right Column */
+.about-goals {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* My Journey card */
+.about-card.journey {
+  flex: 1 1 400px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.about-card.journey:hover {
+  transform: translateY(-5px);
+}
+
+.about-card h3 {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.about-card p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Right Column */
+.about-goals {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Goals */
+.goal-card {
+  background: #e0f4ff;
+  border-left: 5px solid #001f3f; /* Navy blue accent */
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.goal-card:hover {
+  background: #cce7ff;
+  transform: translateX(5px);
+}
+
+.goal-card h4 {
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+  color: #001f3f;
+}
+
+.goal-card span {
+  font-size: 1.2rem;
+  margin-right: 8px;
+}
+
+/* Badges */
+.badges {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+.badge {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.badge h3 {
+  color: #001f3f;
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.badge p {
+  color: #555;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+  }
+
+  .badges {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .badge {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+footer {
+  background: #001f3f;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-content div {
+  flex: 1 1 250px;
+  padding: 15px;
+}
+
+.footer-content ul {
+  list-style: none;
+}
+
+.footer-content ul li {
+  margin: 8px 0;
+}
+
+.footer-content ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+    </style>
+</head>
+<body>
+    <header>
+    <h1>Mounika</h1>
+    <nav>
+      <a href="./home.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./skills.html">Skills</a>
+      <a href="./certifications.html">Certifications</a>
+      <a href="./education.html">Education</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./getintouch.html">Contact</a>
+    </nav>
+  </header>
+      <section class="about" id="about">
+  <h2 class="section-title">About <span>Me</span></h2>
+  <p class="section-subtitle">Passionate about technology and driven by curiosity</p>
+
+  <div class="about-container">
+    <div class="about-card journey">
+      <h3><span>🎓</span> My Journey</h3>
+      <p>
+        I’m currently in my journey to become a Full Stack Developer, pursuing B.Tech in Information Technology with a strong academic record (CGPA: 8.86). My passion for technology drives me to constantly learn and explore new possibilities in the digital world.
+      </p>
+      <p>
+        With a solid foundation in multiple programming languages including C, C++, Java, and Python, I’ve been building my expertise in web technologies and database management. My enthusiasm for problem-solving and creating innovative solutions motivates me every day.
+      </p>
+      <p>
+        I believe in the power of continuous learning and have earned several industry certifications from Oracle, RedHat, and Cisco to validate my skills and stay current with industry standards.
+      </p>
+    </div>
+
+      <div class="about-goals">
+      <div class="goal-card">
+        <h4><span>🧠</span> Full Stack Mastery</h4>
+        <p>Becoming proficient in both frontend and backend technologies</p>
+      </div>
+      <div class="goal-card">
+        <h4><span>🎯</span> Problem Solving</h4>
+        <p>Developing strong analytical and problem-solving skills</p>
+      </div>
+      <div class="goal-card">
+        <h4><span>📚</span> Continuous Learning</h4>
+        <p>Staying updated with latest technologies and best practices</p>
+      </div>
+
+      <div class="badges">
+        <div class="badge">
+          <h3>8.63</h3>
+          <p>Current CGPA</p>
+        </div>
+        <div class="badge">
+          <h3>6+</h3>
+          <p>Certifications</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-content">
+    <div>
+      <h3>Mounika</h3>
+      <p>Aspiring Full Stack Developer passionate about creating innovative solutions and continuous learning in technology.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="./about_.html">About</a></li>
+        <li><a href="./skills_.html">Skills</a></li>
+        <li><a href="./certifications_.html">Certifications</a></li>
+        <li><a href="./education_.html">Education</a></li>
+        <li><a href="./project.html">Projects</a></li>
+        <li><a href="./getintouch_.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect With Me</h4>
+      <p>Open to opportunities and collaborations</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/">💼</a>
+        <a href="https://github.com/23A91A1209">🐙</a>
+      
+      </div>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Mounika | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

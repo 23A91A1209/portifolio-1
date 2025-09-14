@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #001f3f; /* Deep Navy */
+      color: #333;
+    }
+
+    header {
+      background: #001f3f; 
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      color: white;
+      font-weight: 700;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      height: 2px;
+      background: white;
+      position: absolute;
+      width: 0;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Skills Section */
+    .skills {
+      text-align: center;
+      padding: 80px 20px;
+      background: #f0f4f8; /* light gray like about page */
+    }
+
+    .skills h2 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #001f3f; /* navy heading */
+    }
+
+    .skills p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 50px;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      text-align: left;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-card h3 {
+      font-size: 1.4rem;
+      color: #001f3f; /* navy heading */
+      margin-bottom: 15px;
+    }
+
+    .skill-card ul {
+      list-style-type: disc;
+      list-style-position: outside;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .skill-card ul li {
+      font-size: 1rem;
+      color: #555;
+      margin: 6px 0;
+    }
+
+    footer {
+      background: #001f3f;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-content div {
+      flex: 1 1 250px;
+      padding: 15px;
+    }
+
+    .footer-content ul {
+      list-style: none;
+    }
+
+    .footer-content ul li {
+      margin: 8px 0;
+    }
+
+    .footer-content ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mounika</h1>
+    <nav>
+      <a href="">Home</a>
+      <a href="./about_.html">About</a>
+      <a href="./skills_.html">Skills</a>
+      <a href="./certifications_.html">Certifications</a>
+      <a href="./education_.html">Education</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./getintouch_.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="skills">
+    <h2>My Skills</h2>
+    <p>Technical expertise across multiple domains</p>
+
+    <div class="skills-container">
+      <div class="skill-card">
+        <h3>💻 Programming Languages</h3>
+        <ul>
+          <li>Java</li>
+          <li>Python</li>
+          <li>C++</li>
+          <li>C</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🌐 Web Technologies</h3>
+        <ul>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🗄️ Database</h3>
+        <ul>
+          <li>SQL</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🛠️ System Administration</h3>
+        <ul>
+          <li>Linux</li>
+          <li>RHCSA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Mounika</h3>
+        <p>Aspiring Full Stack Developer passionate about creating innovative solutions and continuous learning in technology.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./skills_.html">Skills</a></li>
+          <li><a href="./certifications_.html">Certifications</a></li>
+          <li><a href="./education_.html">Education</a></li>
+          <li><a href="./project.html">Projects</a></li>
+          <li><a href="./getintouch_.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect With Me</h4>
+        <p>Open to opportunities and collaborations</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/"></a>">💼</a>
+          <a href="https://github.com/23A91A1209">🐙</a>
+          
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Mounika | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

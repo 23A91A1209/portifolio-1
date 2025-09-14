@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mounika's Portfolio</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #001f3f; /* Deep Navy Blue */
+            color: #333;
+        }
+
+        header {
+            background: #001f3f; /* Deep Navy Blue */
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            color: white; /* make your name visible */
+            font-weight: 700;
+        }
+        
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white; /* makes nav links stand out */
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            height: 2px;
+            background: white;
+            position: absolute;
+            width: 0;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 20px;
+            background: #f0f4f8; /* Light gray background */
+            text-align: center;
+        }
+
+        .projects .section-title span {
+            color: #001f3f; /* Deep navy blue text */
+        }
+
+        .section-subtitle {
+            color: #555;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .highlight-card {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .highlight-card i {
+            font-size: 2rem;
+            color: #001f3f; /* Deep navy blue */
+            margin-bottom: 10px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .project-card .tag {
+            font-size: 0.85rem;
+            color: #001f3f; /* Deep navy blue */
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .project-card .tech-title {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #2c3e50;
+        }
+
+        .tags {
+            margin: 10px 0;
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #001f3f; /* Deep navy blue */
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 3px;
+        }
+
+        .buttons {
+            margin-top: 15px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            text-decoration: none;
+            background: #001f3f; /* Deep navy blue */
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .buttons a:hover {
+            background: #003366; /* Slightly lighter navy for hover effect */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .highlight-card {
+                margin: 20px;
+            }
+        }
+
+        footer {
+            background: #001f3f; /* Deep navy blue */
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-content div {
+            flex: 1 1 250px;
+            padding: 15px;
+        }
+
+        .footer-content ul {
+            list-style: none;
+        }
+
+        .footer-content ul li {
+            margin: 8px 0;
+        }
+
+        .footer-content ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mounika</h1>
+        <nav>
+            <a href="">Home</a>
+            <a href="./about_.html">About</a>
+            <a href="./skills_.html">Skills</a>
+            <a href="./certifications_.html">Certifications</a>
+            <a href="./education_.html">Education</a>
+            <a href="./project.html">Projects</a>
+            <a href="./getintouch_.html">Contact</a>
+        </nav>
+    </header>
+    <section class="projects" id="projects">
+        <h2 class="section-title">Projects <span>& Portfolio</span></h2>
+        <p class="section-subtitle">
+            Building innovative solutions and expanding my development expertise
+        </p>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Skill Hance</h3>
+                <p class="tag">Web Platform</p>
+                <p>
+                    A web-based platform built with HTML, CSS, and JavaScript providing overviews of
+                    engineering branches, coding fundamentals, programming languages, core subjects, and quizzes.
+                    Guides students with career paths and study-abroad plans.
+                </p>
+                <p class="tech-title">Technologies</p>
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>YouNiqueCare – Wellness Web App</h3>
+                <p class="tag">Frontend</p>
+                <p>
+                    A responsive website using HTML and CSS that provides personalized diet and skincare
+                    recommendations based on BMI and skin tone. Includes budget-friendly product suggestions
+                    and lifestyle tips for holistic health.
+                </p>
+                <p class="tech-title">Technologies</p>
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Mounika</h3>
+                <p>Aspiring Full Stack Developer passionate about creating innovative solutions and continuous learning in technology.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./skills.html">Skills</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="./project.html">Projects</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Connect With Me</h4>
+                <p>Open to opportunities and collaborations</p>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/">💼</a>
+                    <a href="https://github.com/23A91A1209">🐙</a>
+                  
+                </div>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2025 Mounika | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

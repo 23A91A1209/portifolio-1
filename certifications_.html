@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mounika's Portfolio</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #001f3f; /* Deep Navy Blue */
+            color: #333;
+        }
+
+        header {
+            background: #001f3f;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            color: white;
+            font-weight: 700;
+        }
+        
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            height: 2px;
+            background: white;
+            position: absolute;
+            width: 0;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Certifications Section */
+        .certifications {
+            padding: 80px 20px;
+            background: #f0f4f8;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .certifications .section-title span {
+            color: #001f3f;
+        }
+
+        .section-subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .cert-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .cert-stat {
+            text-align: center;
+        }
+
+        .cert-stat h2 {
+            font-size: 2rem;
+            color: #001f3f;
+        }
+
+        .cert-stat p {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .cert-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            color: #001f3f;
+        }
+
+        .cert-card small {
+            display: block;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .cert-card p {
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .cert-tags {
+            margin-top: auto;
+        }
+
+        .cert-tags a {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #001f3f;
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .cert-tags a:hover {
+            background: #004080;
+        }
+
+        .cert-tags i {
+            margin-left: 6px;
+            color: #001f3f;
+        }
+
+        /* Footer */
+        footer {
+            background: #001f3f;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-content div {
+            flex: 1 1 250px;
+            padding: 15px;
+        }
+
+        .footer-content ul {
+            list-style: none;
+        }
+
+        .footer-content ul li {
+            margin: 8px 0;
+        }
+
+        .footer-content ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mounika</h1>
+        <nav>
+            <a href="./home.html">Home</a>
+            <a href="./about.html">About</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./education.html">Education</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./getintouch.html">Contact</a>
+        </nav>
+    </header>
+    <section class="certifications" id="certifications">
+        <h2 class="section-title">Certifications & <span>Achievements</span></h2>
+        <p class="section-subtitle">Industry-recognized certifications validating my technical expertise</p>
+        <div class="cert-stats">
+            <div class="cert-stat">
+                <h2>9+</h2>
+                <p>Total Certifications</p>
+            </div>
+            <div class="cert-stat">
+                <h2>4</h2>
+                <p>Technology Areas</p>
+            </div>
+            <div class="cert-stat">
+                <h2>4</h2>
+                <p>Major Vendors</p>
+            </div>
+            <!-- <div class="cert-stat">
+                <h2>2024</h2>
+                <p>Achievement Year</p>
+            </div> -->
+        </div>
+        <div class="cert-cards">
+            <div class="cert-card">
+                <h3>Oracle Certified Foundations Associate: Java</h3>
+                <small>Oracle</small>
+                <p>Java fundamentals and Object-Oriented Programming concepts</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1igWjoGNSH8xPrCA1-xMszGxDUCE3LTts/view?usp=sharing">JAVA Certificate</a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: Python</h3>
+                <small>Cisco</small>
+                <p>Python scripting and automation techniques</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1M_Irum6sO3JwN4J5rVi4214pVh4FQuaH/view?usp=sharing">Python Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: C++ Programming</h3>
+                <small>Cisco</small>
+                <p>C++ programming and advanced problem-solving</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1uDrsH4Zr6f-Hj4CZRq_CI3wctZ1joRFy/view?usp=sharing">C++ Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Cisco Certified: C Programming</h3>
+                <small>Cisco</small>
+                <p>Structured programming principles in C language</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1yfxxu_5t9DHSSN53LB9prQReSD1ZynXv/view?usp=sharing">C Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+           <div class="cert-card">
+                <h3>Cisco: HTML</h3>
+                <small>Cisco</small>
+                <p>Introduction to web development using HTML, covering structure, semantic tags, hyperlinks, forms, and multimedia embedding.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1rnsdr6yp3pY1K-2FP9nwW7BXFaABIk7n/view?usp=sharing" target="_blank">
+                        HTML Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+          </div>
+            <div class="cert-card">
+                <h3>Cisco: CSS</h3>
+                <small>Cisco</small>
+                <p>Hands-on training in CSS for styling web pages, including selectors, box model, layouts, responsive design, and animations.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1BbglYA3uzdjSU1rw_nJnQGqVlfV7BXtU/view?usp=sharing" target="_blank">
+                        CSS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Red Hat Certified: RHCSA</h3>
+                <small>Red Hat</small>
+                <p>Linux system administration and management</p>
+                <div class="cert-tags">
+                   <a href="https://drive.google.com/file/d/1WUJkhsfhtBezOV4AQuKLgmB3Vf3o_VS6/view?usp=sharing">RHCSA Certificate</a>
+                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Infosys: DBMS</h3>
+                <small>Infosys</small>
+                <p>Comprehensive training on Database Management Systems, including SQL queries, normalization, indexing, ER modeling, and transaction management.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1h80zVgRZEJb3JLBP6Ht03JBEHkuY1Lp4/view?usp=sharing" target="_blank">
+                        DBMS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+            <div class="cert-card">
+                <h3>Infosys: OS</h3>
+                <small>Infosys</small>
+                <p>Operating Systems fundamentals and Linux administration, covering process management, memory management, file systems, and shell scripting.</p>
+                <div class="cert-tags">
+                    <a href="https://drive.google.com/file/d/1m9-Zr_s0CkPQZpBSGpW--Un_VItMMR75/view?usp=sharing" target="_blank">
+                        OS Certificate
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Mounika</h3>
+                <p>Aspiring Full Stack Developer passionate about creating innovative solutions and continuous learning in technology.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./about_.html">About</a></li>
+                    <li><a href="./skills_.html">Skills</a></li>
+                    <li><a href="./certifications_.html">Certifications</a></li>
+                    <li><a href="./education_.html">Education</a></li>
+                    <li><a href="./project.html">Projects</a></li>
+                    <li><a href="./getintouch_.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Connect With Me</h4>
+                <p>Open to opportunities and collaborations</p>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/mounika-chilakapati-53bb32299/">💼</a>
+                    <a href="https://github.com/23A91A1209">🐙</a>
+                </div>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2025 Mounika | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
